@@ -1,5 +1,6 @@
 import React from 'react'
-import { Button, Card } from 'react-bootstrap'
+import { Button, Card } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import './Item.css'
 
 const Item = ({ product }) => {
@@ -13,7 +14,9 @@ const Item = ({ product }) => {
       <Card.Body>
         <Card.Title>{product.name}</Card.Title>
         <Card.Text>{product.description}</Card.Text>
-        <Button variant="dark">Ver más</Button>
+        <Link to={`/item/${product.id}`}>
+          <Button variant="dark">Ver más</Button>
+        </Link>
       </Card.Body>
     </Card>
   )

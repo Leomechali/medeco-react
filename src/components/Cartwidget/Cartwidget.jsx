@@ -1,6 +1,6 @@
 import { IoCartOutline } from "react-icons/io5";
 
-const Cartwidget = () => {
+const CartWidget = () => {
   return (
     <div className="cart-widget">
       <IoCartOutline size={28} />
@@ -9,4 +9,4 @@ const Cartwidget = () => {
   );
 };
 
-export default Cartwidget;
+export default CartWidget;

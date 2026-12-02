@@ -76,3 +76,14 @@ export const getProductById = (productId) => {
     }, 500); 
   });
 };
+
+export const getProductsByCategory = (categoryId) => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const filtrados = products.filter(
+        (p) => p.category.toLowerCase() === String(categoryId).toLowerCase()
+      );
+      resolve(filtrados);
+    }, 1000);
+  });
+};
