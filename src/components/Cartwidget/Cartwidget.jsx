@@ -1,11 +1,25 @@
-import { IoCartOutline } from "react-icons/io5";
+import { Link } from "react-router-dom";
+import { useCart } from "../../context/CartContext";
+import { BsCart3 } from "react-icons/bs";
 
 const CartWidget = () => {
-  return (
-    <div className="cart-widget">
-      <IoCartOutline size={28} />
-      <span>1</span>
-    </div>
+  const { totalItems } = useCart();
+
+return (
+    <Link to="/cart" style={{ position: 'relative', color: '#111', fontSize: '1.5rem', textDecoration: 'none' }}>
+      <BsCart3 />
+      {totalItems > 0 && (
+        <span style={{
+          position: 'absolute', top: '-8px', right: '-12px',
+          background: '#b08968', color: 'white',
+          borderRadius: '50%', width: '20px', height: '20px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: '0.7rem', fontWeight: 'bold'
+        }}>
+          {totalItems}
+        </span>
+      )}
+    </Link>
   );
 };
 
