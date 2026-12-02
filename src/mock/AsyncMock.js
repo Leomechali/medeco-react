@@ -65,3 +65,14 @@ export const getProducts = () => {
     }, 2000);
   });
 };
+
+export const getProductById = (productId) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const producto = products.find((p) => String(p.id) === String(productId));
+      producto 
+        ? resolve(producto) 
+        : reject(new Error("Producto no encontrado"));
+    }, 500); 
+  });
+};
