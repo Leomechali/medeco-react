@@ -29,7 +29,7 @@ const Cart = () => {
             <Card.Text>
               Cantidad: {item.quantity} | Precio unitario: {item.price} | Subtotal: ${(parsePrice(item.price) * item.quantity).toLocaleString('es-AR')}
             </Card.Text>
-            <Button variant="outline-danger" size="sm" onClick={() => removeItem(item.id)}>
+            <Button variant="danger" size="sm" onClick={() => removeItem(item.id)}>
               Eliminar
             </Button>
           </Card.Body>
@@ -40,9 +40,7 @@ const Cart = () => {
 
       <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
         <Button variant="outline-dark" onClick={clear}>Vaciar carrito</Button>
-        <Button variant="dark" onClick={() => alert("¡Gracias por tu compra!")}>
-          Finalizar Compra
-        </Button>
+        <Link to="/checkout" className="btn btn-success">Finalizar Compra</Link>
       </div>
     </div>
   );

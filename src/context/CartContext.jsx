@@ -3,7 +3,8 @@ import { createContext, useContext, useState } from "react";
 const CartContext = createContext();
 export const useCart = () => useContext(CartContext);
 
-const parsePrice = (price) => Number(String(price).replace(/[^0-9]/g, ""));
+//const parsePrice = (price) => Number(String(price).replace(/[^0-9]/g, ""));
+const parsePrice = (price) => typeof price === "number" ? price : Number(String(price).replace(/[^0-9]/g, ""));
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);

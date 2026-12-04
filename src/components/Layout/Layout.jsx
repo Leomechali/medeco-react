@@ -6,7 +6,7 @@ const Layout = () => {
     <>
       <NavBar />
       <main>
-        <Outlet /> {/* Acá React Router inyecta la ruta que corresponda */}
+        <Outlet /> 
       </main>
       <footer style={{ textAlign: 'center', padding: '20px', background: '#f8f9fa', marginTop: '40px' }}>
         <p>© 2026 ME - DECO & AROMAS - Resistencia, Chaco</p>

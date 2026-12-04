@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getProducts, getProductsByCategory } from "../../mock/AsyncMock";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../../firebase/config";
 import ItemList from "../ItemList/ItemList";
+import { Spinner } from "react-bootstrap";
 
 const ItemListContainer = ({ greeting }) => {
   const [items, setItems] = useState([]);
@@ -10,12 +12,21 @@ const ItemListContainer = ({ greeting }) => {
 
   useEffect(() => {
     setLoading(true);
+    //1. CONECTAR A NUESTRA COLECCIÓN DE FIREBASE
+    const prodCollection = categoryId
+      ? query(collection(db, "products"), where("category", "==", categoryId))
+      : collection(db, "products");
 
-    const asyncFunc = categoryId ? getProductsByCategory : getProducts;
-    const param = categoryId ? categoryId : undefined;
-
-    asyncFunc(param)
-      .then((data) => setItems(data))
+    //2. PEDIR LOS DATOS DE FIREBASE
+    getDocs(prodCollection)
+      .then((snapshot) => {
+        // Mapeamos el id del documento de Firebase
+        const productsList = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setItems(productsList);
+      })
       .catch((e) => console.error(e))
       .finally(() => setLoading(false));
   }, [categoryId]);
@@ -24,9 +35,30 @@ const ItemListContainer = ({ greeting }) => {
     return (
       <h2 style={{ textAlign: "center", marginTop: "2rem" }}>
         Cargando catálogo...
+        <Spinner variant="dark" animation="border" style={{ marginLeft: "10px" }}/>
       </h2>
     );
   }
+
+  // useEffect(() => {
+  //   setLoading(true);
+
+  //   const asyncFunc = categoryId ? getProductsByCategory : getProducts;
+  //   const param = categoryId ? categoryId : undefined;
+
+  //   asyncFunc(param)
+  //     .then((data) => setItems(data))
+  //     .catch((e) => console.error(e))
+  //     .finally(() => setLoading(false));
+  // }, [categoryId]);
+
+  // if (loading) {
+  //   return (
+  //     <h2 style={{ textAlign: "center", marginTop: "2rem" }}>
+  //       Cargando catálogo...
+  //     </h2>
+  //   );
+  // }
 
   return (
     <div style={{ padding: "1rem" }}>
