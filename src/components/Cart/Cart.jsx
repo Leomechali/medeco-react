@@ -40,7 +40,7 @@ const Cart = () => {
 
       <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
         <Button variant="outline-dark" onClick={clear}>Vaciar carrito</Button>
-        <Button variant="dark" onClick={() => alert("¡Gracias por tu compra! Esto en el Módulo 7 va a Firebase")}>
+        <Button variant="dark" onClick={() => alert("¡Gracias por tu compra!")}>
           Finalizar Compra
         </Button>
       </div>
