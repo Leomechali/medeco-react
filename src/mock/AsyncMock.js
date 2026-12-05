@@ -56,6 +56,15 @@ const products = [
     stock: 40,
     description: "Clásico aroma hindú, pack x 20 unidades.",
   },
+  {
+    id: "7",
+    name: "Vela Aromática Lavanda",
+    price: "$5.200",
+    category: "Velas",
+    img: "https://i.postimg.cc/hj1p78S7/D-NQ-NP-887326-MLA111351860638-052026-O.webp",
+    stock: 10,
+    description: "Vela con aroma a lavanda, ideal para relajación y meditación.",
+  }
 ];
 
 export const getProducts = () => {

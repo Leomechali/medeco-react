@@ -29,19 +29,19 @@ const NavBar = () => {
             <Nav.Link as={NavLink} to="/">
               Inicio
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/sahumerios">
+            <Nav.Link as={NavLink} to="/category/Sahumerios">
               Sahumerios
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/velas">
+            <Nav.Link as={NavLink} to="/category/Velas">
               Velas
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/esencias">
+            <Nav.Link as={NavLink} to="/category/Esencias">
               Esencias
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/fuentes">
+            <Nav.Link as={NavLink} to="/category/Fuentes">
               Fuentes
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/deco">
+            <Nav.Link as={NavLink} to="/category/Deco">
               Deco
             </Nav.Link>
           </Nav>
