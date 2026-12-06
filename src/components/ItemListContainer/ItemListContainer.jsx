@@ -4,6 +4,7 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import ItemList from "../ItemList/ItemList";
 import { Spinner } from "react-bootstrap";
+import Hero from "../Hero/Hero";
 
 const ItemListContainer = ({ greeting }) => {
   const [items, setItems] = useState([]);
@@ -60,15 +61,18 @@ const ItemListContainer = ({ greeting }) => {
   //   );
   // }
 
-  return (
-    <div style={{ padding: "1rem" }}>
-      <h1>{greeting}</h1>
+return (
+  <>
+    {!categoryId && <Hero />}
+    <div style={{ padding: "1rem" }} id="productos">
+      {categoryId && <h1>{greeting}</h1>}
       <h2 style={{ textAlign: "center" }}>
         {categoryId ? `Categoría: ${categoryId}` : "Todos los productos"}
       </h2>
       <ItemList products={items} />
     </div>
-  );
+  </>
+);
 };
 
 export default ItemListContainer;
