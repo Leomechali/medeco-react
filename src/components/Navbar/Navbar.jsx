@@ -16,16 +16,12 @@ const NavBar = () => {
     <Navbar bg="light" expand="lg">
       <Container>
         <Navbar.Brand as={Link} to="/">
-          <img
-            src={logo}
-            alt="ME"
-            style={{ height: "30px", marginRight: "8px" }}
-          />
+          <img src={logo} alt="ME" />
           ME - DECO & AROMAS
         </Navbar.Brand>
         <Navbar.Toggle />
         <Navbar.Collapse className="justify-content-between">
-          <Nav className="me-auto">
+          <Nav className="mx-auto">
             <Nav.Link as={NavLink} to="/">
               Inicio
             </Nav.Link>
@@ -58,13 +54,14 @@ const NavBar = () => {
               <CartWidget />
             </div>
           ) : (
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "50px" }}>
               <Link to="/login" className="btn btn-outline-dark btn-sm">
                 Ingresar
               </Link>
               <Link to="/register" className="btn btn-dark btn-sm">
                 Registrarme
               </Link>
+              <div style={{ marginLeft: "24px" }}></div>
               <CartWidget />
             </div>
           )}

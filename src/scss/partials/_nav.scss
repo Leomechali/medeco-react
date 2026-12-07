@@ -12,6 +12,8 @@ header {
     position: relative;
 }
 
+// Navegación
+
 .navbar {
     background-color: $color-nav-bg;
     backdrop-filter: blur(12px);
@@ -30,10 +32,12 @@ header {
         width: 100%;
     }
 
+    // Logo y marca
+    
     .navbar-brand {
         display: flex;
         align-items: center;
-        gap: 80px;
+        gap: 20px;
         color: $color-cafe-nav;
 
         img {
@@ -43,9 +47,11 @@ header {
         }
     }
 
+    // Navegación
+
     .navbar-nav {
         display: flex;
-        gap: 32px;
+        gap: 35px;
 
         .nav-link {
             @extend %nav-link-base;
@@ -62,6 +68,8 @@ header {
             }
         }
     }
+
+    // Botón de menú hamburguesa
 
     .navbar-toggler {
         border-color: rgba($color-borde-cafe, 0.3);
