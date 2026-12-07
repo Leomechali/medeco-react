@@ -3,7 +3,7 @@ import { NavLink, Link } from "react-router-dom";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { useAuth } from "../../context/AuthContext";
 import CartWidget from "../CartWidget/CartWidget";
-import "./Navbar.css";
+// import "./Navbar.css";
 
 const NavBar = () => {
   const { user, logout } = useAuth();

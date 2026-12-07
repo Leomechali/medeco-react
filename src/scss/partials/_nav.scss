@@ -12,7 +12,7 @@ header {
     position: relative;
 }
 
-nav {
+.navbar {
     background-color: $color-nav-bg;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -25,7 +25,17 @@ nav {
     z-index: 9999;
     border-bottom: 1px solid rgba($color-borde-cafe, 0.3);
 
-    .logo {
+    .container {
+        @include flex-between;
+        width: 100%;
+    }
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        color: $color-cafe-nav;
+
         img {
             height: 60px;
             width: auto;
@@ -33,11 +43,11 @@ nav {
         }
     }
 
-    .nav-links {
+    .navbar-nav {
         display: flex;
         gap: 32px;
 
-        a {
+        .nav-link {
             @extend %nav-link-base;
             color: $color-cafe-nav;
 
@@ -45,80 +55,37 @@ nav {
                 color: $color-medio;
             }
 
+            &.active,
             &.activo {
                 color: $color-dorado;
                 font-weight: bold;
             }
         }
     }
-}
 
-/* // Menú hamburguesa (mobile)
-.menu-container {
-    display: none;
-}
+    .navbar-toggler {
+        border-color: rgba($color-borde-cafe, 0.3);
+        color: $color-cafe-nav;
 
-.menu-toggle-checkbox {
-    display: none;
-}
-
-.menu-toggle {
-    display: none;
-    cursor: pointer;
-    font-size: 2rem;
-    color: $color-cafe-nav;
-} */
-
-/* // WhatsApp flotante
-.wpplogofixed {
-    background-color: $color-blanco;
-    width: 5rem;
-    height: 5rem;
-    border-radius: $radio-circulo;
-    @include flex-center;
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1rem;
-    z-index: 9999;
-    border: 1px solid #b4b4b4;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-    &:hover {
-        transform: scale(1.1);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        &:focus {
+            box-shadow: none;
+        }
     }
-
-    .wpplogo {
-        width: 6rem;
-        height: 6rem;
-    }
-} */
+}
 
 // Responsive nav
 @include tablet {
-    nav {
+    .navbar {
         padding: 14px 20px;
     }
 }
 
 @include mobile {
-    .menu-container {
-        display: flex;
-        align-items: center;
-    }
-
-    .menu-toggle {
-        display: block;
-        margin-left: auto;
-    }
-
-    nav {
+    .navbar {
         flex-wrap: wrap;
         padding: 1rem 20px;
 
-        .nav-links {
-            display: none;
+        .navbar-nav {
             flex-direction: column;
             gap: 16px;
             align-items: center;
@@ -127,9 +94,5 @@ nav {
             border-top: 1px solid rgba($color-borde-cafe, 0.3);
             margin-top: 0.5rem;
         }
-    }
-
-    .menu-toggle-checkbox:checked ~ .nav-links {
-        display: flex;
     }
 }
