@@ -3,8 +3,8 @@
 // =========================================
 
 %nav-link-base {
-  font-size: 14px;
-  letter-spacing: 1px;
+  font-size: 18px;
+  letter-spacing: 2.5px;
   transition: color 0.2s ease;
 }
 
@@ -38,6 +38,7 @@ header {
     align-items: center;
     gap: 0.5rem;
     color: $color-cafe-nav;
+    font-family: $font-nav;
 
     img {
       height: 60px;
@@ -49,8 +50,9 @@ header {
   // Navegación
 
   .navbar-links {
+    font-family: $font-links;
     display: flex;
-    gap: 1.5rem;
+    gap: 1em;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -152,6 +154,7 @@ header {
 @media (max-width: 991px) {
   .navbar {
     flex-wrap: wrap;
+    
 
     .navbar-brand {
       flex: 1;
