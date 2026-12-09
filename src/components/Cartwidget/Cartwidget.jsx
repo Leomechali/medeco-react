@@ -6,7 +6,7 @@ const CartWidget = () => {
   const { totalItems } = useCart();
 
 return (
-    <Link to="/cart" style={{ position: 'relative', color: '#111', fontSize: '1.5rem', textDecoration: 'none' }}>
+    <Link to="/cart" style={{ position: 'relative', color: '#000000', fontSize: '1.5rem', textDecoration: 'none',  }}>
       <BsCart3 />
       {totalItems > 0 && (
         <span style={{

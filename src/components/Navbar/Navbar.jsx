@@ -13,60 +13,48 @@ const NavBar = () => {
   };
 
   return (
-    <Navbar bg="light" expand="lg">
-      <Container>
-        <Navbar.Brand as={Link} to="/">
-          <img src={logo} alt="ME" />
-          ME - DECO & AROMAS
-        </Navbar.Brand>
-        <Navbar.Toggle />
-        <Navbar.Collapse className="justify-content-between">
-          <Nav className="mx-auto">
-            <Nav.Link as={NavLink} to="/">
-              Inicio
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/Sahumerios">
-              Sahumerios
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/Velas">
-              Velas
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/Esencias">
-              Esencias
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/Fuentes">
-              Fuentes
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/category/Deco">
-              Deco
-            </Nav.Link>
-          </Nav>
-
-          {user ? (
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <span style={{ fontSize: "0.85rem" }}>{user.email}</span>
-              <button
-                onClick={handleLogout}
-                className="btn btn-outline-dark btn-sm"
-              >
-                Cerrar sesión
-              </button>
-              <CartWidget />
-            </div>
-          ) : (
-            <div style={{ display: "flex", alignItems: "center", gap: "50px" }}>
-              <Link to="/login" className="btn btn-outline-dark btn-sm">
-                Ingresar
-              </Link>
-              <Link to="/register" className="btn btn-dark btn-sm">
-                Registrarme
-              </Link>
-              <div style={{ marginLeft: "24px" }}></div>
-              <CartWidget />
-            </div>
+    <Navbar className="navbar">
+      {/* 1. Marca y logo */}
+      <Link to="/" className="navbar-brand">
+        <img src={logo} alt="ME" />
+        <span>ME - DECO & AROMAS</span>
+      </Link>
+      <Navbar.Toggle />
+      <Navbar.Collapse className="justify-content-between">
+        {/* 2. Navegación / Links */}
+        <div className="navbar-links">
+          <NavLink to="/">Inicio</NavLink>
+          <NavLink to="/category/Sahumerios">Sahumerios</NavLink>
+          <NavLink to="/category/Velas">Velas</NavLink>
+          <NavLink to="/category/Esencias">Esencias</NavLink>
+          <NavLink to="/category/Fuentes">Fuentes</NavLink>
+          <NavLink to="/category/Deco">Deco</NavLink>
+        </div>
+        {/* 3. Widget del carrito y botones de autenticación */}
+        <div className="navbar-actions">
+  {user ? (
+    <>
+      <span className="auth-email">{user.email}</span>
+      <button
+        onClick={handleLogout}
+        className="btn-auth btn-auth-outline"
+      >
+        Cerrar sesión
+      </button>
+    </>
+  ) : (
+    <>
+      <Link to="/login" className="btn-auth btn-auth-outline">
+        Ingresar
+      </Link>
+      <Link to="/register" className="btn-auth btn-auth-solid">
+        Registrarme
+      </Link>
+      </>
           )}
-        </Navbar.Collapse>
-      </Container>
+          <CartWidget />
+        </div>
+      </Navbar.Collapse>
     </Navbar>
   );
 };
