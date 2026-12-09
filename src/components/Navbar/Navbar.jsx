@@ -13,14 +13,14 @@ const NavBar = () => {
   };
 
   return (
-    <Navbar className="navbar">
+    <Navbar expand="lg" className="navbar">
       {/* 1. Marca y logo */}
       <Link to="/" className="navbar-brand">
         <img src={logo} alt="ME" />
         <span>ME - DECO & AROMAS</span>
       </Link>
-      <Navbar.Toggle />
-      <Navbar.Collapse className="justify-content-between">
+      <Navbar.Toggle aria-controls="menu-principal"/>
+      <Navbar.Collapse id="menu-principal" className="justify-content-between">
         {/* 2. Navegación / Links */}
         <div className="navbar-links">
           <NavLink to="/">Inicio</NavLink>
