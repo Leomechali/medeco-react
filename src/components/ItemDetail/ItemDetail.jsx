@@ -8,10 +8,15 @@ const ItemDetail = ({ product }) => {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
 
-  const handleOnAdd = (cantidad) => {
-    addItem(product, cantidad);
-    setAdded(true);
-  };
+  // const handleOnAdd = (cantidad) => {
+  //   addItem(product, cantidad);
+  //   setAdded(true);
+  // };
+const handleOnAdd = (cantidad) => {
+  console.log("agregando", product, cantidad);
+  addItem(product, cantidad);
+  setAdded(true);
+};
 
   return (
     <div className="item-detail-container">

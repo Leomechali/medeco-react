@@ -80,7 +80,7 @@ const NavBar = () => {
               </Link>
             </>
           )}
-          <CartWidget />
+          <CartWidget onCloseMenu={() => setExpanded(false)} />
         </div>
       </Navbar.Collapse>
     </Navbar>

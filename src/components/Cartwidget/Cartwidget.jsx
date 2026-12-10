@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { BsCart3 } from "react-icons/bs";
 
-const CartWidget = () => {
+const CartWidget = ({ onCloseMenu }) => {
   const { totalItems } = useCart();
 
-return (
-    <Link to="/cart" onClick={() => setExpanded(false)} style={{ position: 'relative', color: '#000000', fontSize: '1.5rem', textDecoration: 'none',  }}>
+  return (
+    <Link to="/cart" onClick={onCloseMenu} style={{ position: 'relative', color: '#000000', fontSize: '1.5rem', textDecoration: 'none' }}>
       <BsCart3 />
       {totalItems > 0 && (
         <span style={{
