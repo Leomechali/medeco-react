@@ -12,11 +12,11 @@ const ItemDetail = ({ product }) => {
   //   addItem(product, cantidad);
   //   setAdded(true);
   // };
-const handleOnAdd = (cantidad) => {
-  console.log("agregando", product, cantidad);
-  addItem(product, cantidad);
-  setAdded(true);
-};
+  const handleOnAdd = (cantidad) => {
+    // console.log("agregando", product, cantidad);
+    addItem(product, cantidad);
+    setAdded(true);
+  };
 
   return (
     <div className="item-detail-container">
@@ -31,19 +31,24 @@ const handleOnAdd = (cantidad) => {
           para armonizar tu espacio, 100% artesanal. Hecho en ME - DECO &
           AROMAS.
         </p>
-        <p>{product.price.toLocaleString('es-AR')}</p>
+        <p>{product.price.toLocaleString("es-AR")}</p>
         <p>
           Stock disponible: <strong>{product.stock} unidades</strong>
         </p>
-{          added ? <div className="d-flex gap-3 flex-wrap">
+        {added ? (
+          <div className="d-flex gap-3 flex-wrap">
             <Link className="btn btn-dark" to="/">
               Seguir comprando
             </Link>
-            <Link className="btn btn-dark" to="/cart"> Ir al carrito</Link>
-          </div> :  
-            <ItemCount stock={product.stock} initial={1} onAdd={handleOnAdd} />
-          }
-      </div>
+            <Link className="btn btn-dark" to="/cart">
+              {" "}
+              Ir al carrito
+            </Link>
+          </div>
+        ) : (
+          <ItemCount stock={product.stock} initial={1} onAdd={handleOnAdd} />
+        )}
+         </div>
     </div>
   );
 };
