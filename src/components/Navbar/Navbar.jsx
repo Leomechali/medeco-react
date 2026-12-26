@@ -2,7 +2,7 @@ import logo from "../../assets/logo_me.jpg";
 import { NavLink, Link } from "react-router-dom";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { useAuth } from "../../context/AuthContext";
-import CartWidget from "../CartWidget/CartWidget";
+import CartWidget from "../Cartwidget/Cartwidget";
 import { useState } from "react";
 // import "./Navbar.css";
 
